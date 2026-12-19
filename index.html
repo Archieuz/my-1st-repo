@@ -15,11 +15,11 @@
             <p class="subtitle">PROPERTY MANAGEMENT</p>
 
             <nav>
-                <a class="active" href="#">Dashboard</a>
-                <a href="#">Rooms</a>
-                <a href="#">Bookings</a>
-                <a href="#">Housekeeping</a>
-                <a href="#">Maintenance</a>
+                <a class="active" href="#" data-nav="dashboard">Dashboard</a>
+                <a href="#" data-nav="rooms">Rooms</a>
+                <a href="#" data-nav="bookings">Bookings</a>
+                <a href="#" data-nav="housekeeping">Housekeeping</a>
+                <a href="#" data-nav="maintenance">Maintenance</a>
             </nav>
 
             <div class="sidebar-footer">
@@ -33,21 +33,22 @@
             <header class="topbar">
                 <div>
                     <p class="eyebrow">OVERVIEW</p>
-                    <h1>Dashboard</h1>
+                    <h1 id="pageTitle">Dashboard</h1>
                 </div>
                 <div class="date">Resort Management Portal</div>
             </header>
 
-            <section class="welcome">
+            <!-- VIEW: DASHBOARD -->
+            <section class="welcome" data-view="dashboard">
                 <div>
                     <p class="eyebrow">PROPERTY OVERVIEW</p>
                     <h2>Welcome to ResortOps</h2>
                     <p>Manage your resort operations from one place.</p>
                 </div>
-                <div class="welcome-icon">R</div>
+                
             </section>
 
-            <section class="stats">
+            <section class="stats" data-view="dashboard">
                 <div class="stat-card">
                     <p>Total Rooms</p>
                     <h2 id="totalRooms">08</h2>
@@ -56,7 +57,7 @@
 
                 <div class="stat-card">
                     <p>Available</p>
-                    <h2 id="availableRooms">03</h2>
+                    <h2 id="availableRooms">02</h2>
                     <small>Ready for guests</small>
                 </div>
 
@@ -73,18 +74,45 @@
                 </div>
             </section>
 
-            <section class="room-section">
+            <!-- VIEW: ROOMS -->
+            <section class="room-section" data-view="rooms" hidden>
                 <div class="section-heading">
                     <div>
                         <p class="eyebrow">PROPERTY STATUS</p>
                         <h2>Room Overview</h2>
                     </div>
-                    <button>View All Rooms</button>
+                </div>
+
+                <div class="filters" id="filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="available">Available</button>
+                    <button class="filter-btn" data-filter="booked">Booked</button>
+                    <button class="filter-btn" data-filter="occupied">Occupied</button>
+                    <button class="filter-btn" data-filter="attention">Needs Attention</button>
                 </div>
 
                 <div class="room-grid" id="roomGrid">
                     <!-- JavaScript will generate room cards here -->
                 </div>
+            </section>
+
+            <!-- VIEW: PLACEHOLDERS -->
+            <section class="placeholder" data-view="bookings" hidden>
+                <p class="eyebrow">COMING SOON</p>
+                <h2>Bookings</h2>
+                <p>Reservations will be managed here.</p>
+            </section>
+
+            <section class="placeholder" data-view="housekeeping" hidden>
+                <p class="eyebrow">COMING SOON</p>
+                <h2>Housekeeping</h2>
+                <p>Cleaning tasks will be managed here.</p>
+            </section>
+
+            <section class="placeholder" data-view="maintenance" hidden>
+                <p class="eyebrow">COMING SOON</p>
+                <h2>Maintenance</h2>
+                <p>Repair reports will be tracked here.</p>
             </section>
 
         </main>

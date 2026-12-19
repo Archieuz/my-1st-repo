@@ -479,3 +479,41 @@ button {
 .room-card {
     cursor: pointer;
 }
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(200, 210, 230, 0.35);
+    background: transparent;
+    color: #c8d2e6;
+    font-size: 0.85rem;
+}
+
+.filter-btn.active {
+    background: rgba(200, 210, 230, 0.18);
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+.empty-message {
+    color: #c8d2e6;
+    grid-column: 1 / -1;
+}
+/* Makes the "hidden" attribute always win over other display rules */
+[hidden] {
+    display: none !important;
+}
+
+.placeholder {
+    padding: 40px;
+    border: 1px dashed rgba(200, 210, 230, 0.35);
+    border-radius: 18px;
+    color: #c8d2e6;
+}

@@ -27,8 +27,16 @@ const statusOrder = ["available", "booked", "occupied", "cleaning", "maintenance
 // 2c. STORAGE KEY: the name our data is saved under in the browser
 const STORAGE_KEY = "resortops-rooms";
 
+// 2d. PAGE TITLES: what the heading says for each page
+const pageTitles = {
+    dashboard: "Dashboard",
+    rooms: "Rooms",
+    bookings: "Bookings",
+    housekeeping: "Housekeeping",
+    maintenance: "Maintenance"
+};
+
 // 3. FUNCTION: makes a fresh copy of the default rooms
-// (a copy, so changing the live rooms never alters the defaults)
 function copyDefaultRooms() {
     return JSON.parse(JSON.stringify(defaultRooms));
 }
@@ -46,11 +54,10 @@ function saveRooms() {
 function loadRooms() {
     try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        if (!saved) return copyDefaultRooms();   // nothing saved yet
+        if (!saved) return copyDefaultRooms();
 
         const parsed = JSON.parse(saved);
 
-        // Check the saved data looks right before trusting it
         const looksValid =
             Array.isArray(parsed) &&
             parsed.length === defaultRooms.length &&
@@ -68,7 +75,18 @@ function loadRooms() {
 // 3d. LIVE DATA: the rooms the page actually uses
 const rooms = loadRooms();
 
-// 4. FUNCTION: builds the HTML for ONE room card
+// 4. FILTER: which rooms are currently shown
+let currentFilter = "all";
+
+function matchesFilter(room) {
+    if (currentFilter === "all") return true;
+    if (currentFilter === "attention") {
+        return room.status === "cleaning" || room.status === "maintenance";
+    }
+    return room.status === currentFilter;
+}
+
+// 5. FUNCTION: builds the HTML for ONE room card
 function createRoomCard(room) {
     const roomNumber = String(room.id).padStart(2, "0");
 
@@ -81,7 +99,7 @@ function createRoomCard(room) {
     `;
 }
 
-// 5. FUNCTION: puts all the cards onto the page
+// 6. FUNCTION: puts the matching cards onto the page
 function renderRooms() {
     const roomGrid = document.getElementById("roomGrid");
 
@@ -90,10 +108,17 @@ function renderRooms() {
         return;
     }
 
-    roomGrid.innerHTML = rooms.map(createRoomCard).join("");
+    const visibleRooms = rooms.filter(matchesFilter);
+
+    if (visibleRooms.length === 0) {
+        roomGrid.innerHTML = '<p class="empty-message">No rooms match this filter.</p>';
+        return;
+    }
+
+    roomGrid.innerHTML = visibleRooms.map(createRoomCard).join("");
 }
 
-// 6. FUNCTION: counts the rooms and updates the four stat numbers
+// 7. FUNCTION: counts the rooms and updates the four stat numbers
 function updateStats() {
     const total = rooms.length;
     const available = rooms.filter(room => room.status === "available").length;
@@ -108,7 +133,7 @@ function updateStats() {
     document.getElementById("attentionRooms").textContent = String(attention).padStart(2, "0");
 }
 
-// 7. FUNCTION: moves a room to the next status, then saves
+// 8. FUNCTION: moves a room to the next status, then saves
 function changeRoomStatus(roomId) {
     const room = rooms.find(r => r.id === roomId);
 
@@ -121,12 +146,12 @@ function changeRoomStatus(roomId) {
     const nextIndex = (currentIndex + 1) % statusOrder.length;
     room.status = statusOrder[nextIndex];
 
-    saveRooms();      // NEW: remember the change
+    saveRooms();
     renderRooms();
     updateStats();
 }
 
-// 8. FUNCTION: listens for clicks on the room grid
+// 9. FUNCTION: listens for clicks on the room grid
 function setupClicks() {
     const roomGrid = document.getElementById("roomGrid");
 
@@ -143,9 +168,71 @@ function setupClicks() {
     });
 }
 
-// 9. RUN IT
+// 10. FUNCTION: listens for clicks on the filter buttons
+function setupFilters() {
+    const filters = document.getElementById("filters");
+
+    if (!filters) {
+        console.error("Could not find the element with id 'filters'");
+        return;
+    }
+
+    filters.addEventListener("click", function (event) {
+        const button = event.target.closest(".filter-btn");
+        if (!button) return;
+
+        currentFilter = button.dataset.filter;
+
+        filters.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.classList.toggle("active", btn === button);
+        });
+
+        renderRooms();
+    });
+}
+
+// 11. FUNCTION: shows one page and hides the others
+function showPage(name) {
+    // Every section with data-view is hidden unless it matches the chosen page
+    document.querySelectorAll("[data-view]").forEach(section => {
+        section.hidden = section.dataset.view !== name;
+    });
+
+    // Highlight the matching sidebar link
+    document.querySelectorAll("[data-nav]").forEach(link => {
+        link.classList.toggle("active", link.dataset.nav === name);
+    });
+
+    // Update the big heading at the top
+    const title = document.getElementById("pageTitle");
+    if (title) title.textContent = pageTitles[name] || name;
+}
+
+// 12. FUNCTION: listens for clicks on the sidebar links
+function setupNavigation() {
+    const nav = document.querySelector(".sidebar nav");
+
+    if (!nav) {
+        console.error("Could not find the sidebar nav");
+        return;
+    }
+
+    nav.addEventListener("click", function (event) {
+        const link = event.target.closest("a[data-nav]");
+        if (!link) return;
+
+        // Stop the link from jumping the page to "#"
+        event.preventDefault();
+        showPage(link.dataset.nav);
+    });
+}
+
+// 13. RUN IT
 renderRooms();
 updateStats();
 setupClicks();
+setupFilters();
+setupNavigation();
+showPage("dashboard");
 
 console.log("ResortOps ready:", rooms);
