@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResortOps | Resort Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+            <h2>ResortOps<span>.</span></h2>
+            <p class="subtitle">PROPERTY MANAGEMENT</p>
+
+            <nav>
+                <a class="active" href="#">Dashboard</a>
+                <a href="#">Rooms</a>
+                <a href="#">Bookings</a>
+                <a href="#">Housekeeping</a>
+                <a href="#">Maintenance</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Resort Administration</p>
+                <small>Prototype V1.0</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">OVERVIEW</p>
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="date">Resort Management Portal</div>
+            </header>
+
+            <section class="welcome">
+                <div>
+                    <p class="eyebrow">PROPERTY OVERVIEW</p>
+                    <h2>Welcome to ResortOps</h2>
+                    <p>Manage your resort operations from one place.</p>
+                </div>
+                <div class="welcome-icon">R</div>
+            </section>
+
+            <section class="stats">
+                <div class="stat-card">
+                    <p>Total Rooms</p>
+                    <h2 id="totalRooms">08</h2>
+                    <small>Registered rooms</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Available</p>
+                    <h2 id="availableRooms">03</h2>
+                    <small>Ready for guests</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Occupied</p>
+                    <h2 id="occupiedRooms">03</h2>
+                    <small>Currently occupied</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Needs Attention</p>
+                    <h2 id="attentionRooms">02</h2>
+                    <small>Cleaning or maintenance</small>
+                </div>
+            </section>
+
+            <section class="room-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">PROPERTY STATUS</p>
+                        <h2>Room Overview</h2>
+                    </div>
+                    <button>View All Rooms</button>
+                </div>
+
+                <div class="room-grid" id="roomGrid">
+                    <!-- JavaScript will generate room cards here -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
